@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>+WORD 新規セミナー in 名古屋 | 畑中映理子PSA</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A96E;
+      --gold-light: #E8D5A3;
+      --gold-dark: #A07840;
+      --navy: #1A2744;
+      --navy-light: #2C3E6B;
+      --white: #FAFAF8;
+      --cream: #F7F3EC;
+      --text: #2D2A26;
+      --text-light: #6B6560;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(.22,1,.36,1), transform 0.8s cubic-bezier(.22,1,.36,1);
+    }
+    .reveal.from-left  { transform: translateX(-50px); }
+    .reveal.from-right { transform: translateX(50px); }
+    .reveal.scale-in   { transform: scale(0.92); }
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0) scale(1);
+    }
+    .delay-1 { transition-delay: 0.1s !important; }
+    .delay-2 { transition-delay: 0.2s !important; }
+    .delay-3 { transition-delay: 0.3s !important; }
+    .delay-4 { transition-delay: 0.4s !important; }
+    .delay-5 { transition-delay: 0.5s !important; }
+    .delay-6 { transition-delay: 0.6s !important; }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: #0c1628;
+    }
+
+    /* 動くグラデーション背景 */
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, #0c1628 0%, #1A2744 40%, #2C3E6B 70%, #1a2040 100%);
+      animation: heroGradientShift 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroGradientShift {
+      0%   { filter: hue-rotate(0deg) brightness(1); }
+      100% { filter: hue-rotate(8deg) brightness(1.08); }
+    }
+
+    /* パーティクル */
+    .particles {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      background: var(--gold);
+      opacity: 0;
+      animation: float linear infinite;
+    }
+    @keyframes float {
+      0%   { opacity: 0; transform: translateY(0) scale(0); }
+      10%  { opacity: 0.6; }
+      90%  { opacity: 0.2; }
+      100% { opacity: 0; transform: translateY(-120vh) scale(1.5) rotate(360deg); }
+    }
+
+    /* 光の筋 */
+    .hero-rays {
+      position: absolute;
+      inset: 0;
+      background:
+        conic-gradient(from 200deg at 110% 50%, transparent 0deg, rgba(201,169,110,0.04) 20deg, transparent 40deg),
+        conic-gradient(from 220deg at 110% 50%, transparent 0deg, rgba(201,169,110,0.03) 30deg, transparent 60deg);
+      animation: rayRotate 20s linear infinite;
+    }
+    @keyframes rayRotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 10;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 100px 40px 80px;
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 64px;
+      align-items: center;
+      width: 100%;
+    }
+
+    /* 10万人バナー */
+    .hero-goal-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(201,169,110,0.2), rgba(201,169,110,0.08));
+      border: 1px solid var(--gold);
+      border-radius: 100px;
+      padding: 10px 22px;
+      margin-bottom: 28px;
+      animation: bannerPulse 3s ease-in-out infinite;
+    }
+    @keyframes bannerPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201,169,110,0); }
+      50%       { box-shadow: 0 0 0 8px rgba(201,169,110,0.08); }
+    }
+    .hero-goal-banner .icon { font-size: 1.2rem; }
+    .hero-goal-banner .text {
+      font-size: 0.85rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      opacity: 0.9;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+    .hero-title .line2 {
+      display: block;
+      font-size: 0.75em;
+      font-weight: 400;
+      color: rgba(255,255,255,0.7);
+      margin-top: 6px;
+    }
+    .hero-title .accent {
+      color: var(--gold);
+      position: relative;
+    }
+    .hero-title .accent::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+      animation: underlineGrow 1.5s ease forwards 0.8s;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+    @keyframes underlineGrow {
+      to { transform: scaleX(1); }
+    }
+
+    .hero-subtitle {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 36px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* 日程ボックス */
+    .hero-info-box {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 36px;
+      backdrop-filter: blur(12px);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-info-box::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 24px; right: 24px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+    .info-row:last-child { margin-bottom: 0; }
+    .info-icon {
+      font-size: 1rem;
+      width: 28px;
+      text-align: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .info-label {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 2px;
+    }
+    .info-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .info-sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.55);
+    }
+    .free-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 100px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 18px 44px;
+      border-radius: 100px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      box-shadow: 0 8px 32px rgba(160,120,64,0.45);
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 3s ease infinite;
+    }
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      40%, 100% { left: 100%; }
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 48px rgba(160,120,64,0.55);
+    }
+    .btn-note {
+      display: block;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.45);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Speaker Card */
+    .hero-speaker-card {
+      position: relative;
+    }
+    .hero-speaker-card::before {
+      content: '';
+      position: absolute;
+      top: -16px; right: -16px;
+      width: 100%; height: 100%;
+      border: 2px solid rgba(201,169,110,0.3);
+      border-radius: 28px;
+      animation: borderPulse 4s ease-in-out infinite;
+    }
+    @keyframes borderPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50%       { opacity: 0.6; transform: scale(1.01); }
+    }
+
+    .hero-speaker-inner {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 24px;
+      overflow: hidden;
+      backdrop-filter: blur(20px);
+      position: relative;
+    }
+    .hero-speaker-img {
+      width: 100%;
+      height: 340px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .hero-speaker-info {
+      padding: 24px 28px 28px;
+    }
+    .speaker-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+    }
+    .badge-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+    }
+    .badge-outline {
+      border: 1px solid rgba(201,169,110,0.5);
+      color: var(--gold-light);
+    }
+    .hero-speaker-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.8rem;
+      color: #fff;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .hero-speaker-title {
+      font-size: 0.82rem;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+    .hero-achievement {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.7);
+    }
+    .achievement-item .dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ─── NUMBERS BAND ─── */
+    .numbers-band {
+      background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+      padding: 48px 40px;
+      overflow: hidden;
+      position: relative;
+    }
+    .numbers-band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 20px,
+        rgba(255,255,255,0.04) 20px,
+        rgba(255,255,255,0.04) 40px
+      );
+    }
+    .numbers-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+    .number-item {
+      text-align: center;
+    }
+    .number-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 2px;
+    }
+    .number-unit {
+      font-size: 0.5em;
+      font-weight: 600;
+    }
+    .number-label {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.8);
+      margin-top: 6px;
+      letter-spacing: 0.05em;
+    }
+    .number-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.3);
+      align-self: stretch;
+    }
+
+    /* ─── SECTION COMMON ─── */
+    .section-inner { max-width: 960px; margin: 0 auto; }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .section-eyebrow .line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), transparent);
+    }
+    .section-eyebrow .line.rev {
+      background: linear-gradient(270deg, var(--gold), transparent);
+    }
+    .section-eyebrow span {
+      font-size: 0.72rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.28em;
+      font-weight: 600;
+    }
+    .section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 48px;
+    }
+    .section-title.white { color: #fff; }
+    .section-title .accent { color: var(--gold-dark); }
+    .section-title.white .accent { color: var(--gold); }
+
+    /* ─── EMPATHY ─── */
+    .empathy {
+      background: var(--cream);
+      padding: 110px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .empathy-deco {
+      position: absolute;
+      top: -120px; right: -120px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,169,110,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .check-list {
+      list-style: none;
+      display: grid;
+      gap: 14px;
+      margin-bottom: 56px;
+    }
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px 24px;
+      border-left: 4px solid var(--gold);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.04);
+      font-size: 1.02rem;
+      color: var(--text);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .check-list li:hover {
+      transform: translateX(6px);
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    .check-icon {
+      width: 28px; height: 28px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* 相互浮上ブロック */
+    .uword-concept {
+      display: flex;
+      align-items: stretch;
+      gap: 0;
+      background: #fff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.07);
+      margin-bottom: 24px;
+      border: 1px solid rgba(201,169,110,0.2);
+    }
+    .concept-arrow-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(180deg, var(--navy), var(--navy-light));
+      padding: 28px 24px;
+      min-width: 72px;
+    }
+    .concept-arrow {
+      font-size: 1.5rem;
+      color: var(--gold);
+      animation: arrowFloat 1.8s ease-in-out infinite;
+      line-height: 1;
+    }
+    .concept-arrow.delay-a { animation-delay: 0.3s; }
+    .concept-arrow.delay-b { animation-delay: 0.6s; }
+    @keyframes arrowFloat {
+      0%, 100% { opacity: 0.4; transform: translateY(4px); }
+      50%       { opacity: 1;   transform: translateY(-4px); }
+    }
+    .concept-body {
+      padding: 28px 32px;
+      flex: 1;
+    }
+    .concept-label {
+      font-size: 0.7rem;
+      color: var(--gold-dark);
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .concept-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.7rem;
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .concept-desc {
+      font-size: 0.92rem;
+      color: var(--text-light);
+      line-height: 1.9;
+    }
+    .concept-desc strong { color: var(--navy); font-weight: 700; }
+
+    .empathy-close {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border-radius: 24px;
+      padding: 40px 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .empathy-close::before {
+      content: '';
+      position: absolute;
+      top: -1px; left: 15%; right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .empathy-close p {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.6rem);
+      color: #fff;
+      line-height: 1.8;
+    }
+    .empathy-close .em { color: var(--gold); font-weight: 600; }
+
+    /* ─── SPEAKER ─── */
+    .speaker {
+      padding: 110px 40px;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+    }
+    .speaker-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0.12;
+      filter: grayscale(50%);
+    }
+    .speaker-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(26,39,68,0.97) 0%, rgba(44,62,107,0.92) 100%);
+    }
+    .speaker-inner-grid {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 72px;
+      align-items: start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .speaker-photo-wrap {
+      position: relative;
+    }
+    .speaker-photo-ring {
+      position: absolute;
+      top: -12px; left: -12px; right: 12px; bottom: 12px;
+      border: 2px solid rgba(201,169,110,0.4);
+      border-radius: 24px;
+      animation: ringPulse 3s ease-in-out infinite;
+    }
+    @keyframes ringPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 0.8; }
+    }
+    .speaker-photo {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.5);
+      position: relative;
+      z-index: 1;
+    }
+    .speaker-name-plate {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 0 0 16px 16px;
+      padding: 16px 24px;
+      text-align: center;
+      margin-top: -4px;
+      position: relative;
+      z-index: 2;
+    }
+    .speaker-role-text { font-size: 0.72rem; color: rgba(255,255,255,0.85); letter-spacing: 0.1em; }
+    .speaker-full-name {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.6rem;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    /* ─── 著書カード ─── */
+    .books-section {
+      margin: 32px 0 28px;
+    }
+    .books-label {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.25em;
+      font-weight: 600;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .books-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(201,169,110,0.4), transparent);
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .book-card {
+      display: flex;
+      flex-direction: column;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(.22,1,.36,1),
+                  box-shadow 0.35s, border-color 0.3s;
+      text-decoration: none;
+    }
+    .book-card:hover {
+      transform: translateY(-6px) scale(1.02);
+      box-shadow: 0 20px 48px rgba(0,0,0,0.4);
+      border-color: rgba(201,169,110,0.5);
+    }
+    .book-cover-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #fff;
+      aspect-ratio: 3/4;
+    }
+    .book-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+    .book-card:hover .book-cover { transform: scale(1.05); }
+    .book-cover-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .book-amazon-badge {
+      position: absolute;
+      top: 10px; right: 10px;
+      background: linear-gradient(135deg, #FF9900, #E47911);
+      color: #fff;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 100px;
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+    }
+    .book-info {
+      padding: 14px 16px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .book-title-text {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.9);
+      font-weight: 600;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .book-buy-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, #FF9900, #E47911);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 9px 14px;
+      border-radius: 8px;
+      letter-spacing: 0.05em;
+      transition: opacity 0.2s;
+    }
+    .book-buy-btn:hover { opacity: 0.9; }
+    .book-buy-btn svg { flex-shrink: 0; }
+
+    .speaker-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .speaker-eyebrow .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .speaker-eyebrow span { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.28em; font-weight: 600; }
+
+    .speaker-section-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+    .speaker-section-title .accent { color: var(--gold); }
+
+    .speaker-story {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.72);
+      line-height: 2.1;
+      margin-bottom: 24px;
+    }
+    .speaker-quote {
+      background: rgba(201,169,110,0.08);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 14px 14px 0;
+      padding: 20px 24px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      font-style: italic;
+      line-height: 1.9;
+    }
+
+    /* ─── DETAILS ─── */
+    .details {
+      background: var(--white);
+      padding: 110px 40px;
+    }
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin-top: 0;
+    }
+    .detail-card {
+      background: var(--cream);
+      border-radius: 22px;
+      padding: 32px 28px;
+      border-top: 3px solid var(--gold);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1), box-shadow 0.4s;
+    }
+    .detail-card::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      background: rgba(201,169,110,0.06);
+      transition: transform 0.4s;
+    }
+    .detail-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.1); }
+    .detail-card:hover::after { transform: scale(2); }
+    .detail-icon { font-size: 2rem; margin-bottom: 14px; display: block; }
+    .detail-card-label {
+      font-size: 0.7rem;
+      color: var(--text-light);
+      letter-spacing: 0.2em;
+      margin-bottom: 8px;
+    }
+    .detail-card-value {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.15rem;
+      color: var(--navy);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+    .detail-card-sub { font-size: 0.82rem; color: var(--text-light); margin-top: 6px; }
+    .highlight-text { color: var(--gold-dark); font-weight: 700; }
+
+    /* ─── SCHEDULE ─── */
+    .schedule {
+      background: linear-gradient(135deg, var(--navy), #0f1e3a);
+      padding: 110px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .schedule-deco {
+      position: absolute;
+      bottom: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.06);
+      pointer-events: none;
+    }
+    .schedule-eyebrow { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    .schedule-eyebrow .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+    .schedule-eyebrow span { font-size: 0.72rem; color: var(--gold); letter-spacing: 0.28em; font-weight: 600; }
+
+    .timeline {
+      max-width: 640px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .timeline-track {
+      position: absolute;
+      left: 74px;
+      top: 20px; bottom: 20px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--gold), rgba(201,169,110,0.1));
+    }
+    .tl-item {
+      display: flex;
+      gap: 28px;
+      margin-bottom: 32px;
+      align-items: flex-start;
+    }
+    .tl-time {
+      min-width: 64px;
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--gold);
+      font-weight: 600;
+      text-align: right;
+      padding-top: 5px;
+    }
+    .tl-node {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+    .tl-dot {
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      margin-top: 5px;
+      box-shadow: 0 0 0 4px rgba(201,169,110,0.18), 0 0 0 8px rgba(201,169,110,0.06);
+      transition: transform 0.3s;
+    }
+    .tl-item:hover .tl-dot { transform: scale(1.3); }
+    .tl-card {
+      flex: 1;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,169,110,0.15);
+      border-radius: 14px;
+      padding: 18px 22px;
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .tl-item:hover .tl-card {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(201,169,110,0.35);
+    }
+    .tl-card h4 { font-size: 1rem; color: #fff; font-weight: 600; margin-bottom: 4px; }
+    .tl-card p  { font-size: 0.82rem; color: rgba(255,255,255,0.5); }
+
+    /* ─── PRICE ─── */
+    .price {
+      background: var(--cream);
+      padding: 110px 40px;
+      text-align: center;
+    }
+    .price-card {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 24px 72px rgba(0,0,0,0.1);
+      position: relative;
+    }
+    .price-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      animation: goldShimmer 3s ease-in-out infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes goldShimmer {
+      0%   { background-position: -100% 0; }
+      100% { background-position: 100% 0; }
+    }
+    .price-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      padding: 28px 40px;
+    }
+    .price-header h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1rem;
+      color: var(--gold-light);
+      letter-spacing: 0.1em;
+    }
+    .price-body { padding: 40px; }
+    .price-tag {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .price-tag .yen { font-size: 1.8rem; }
+    .price-tag .pt  { font-size: 1.1rem; color: var(--gold-dark); margin-left: 4px; }
+    .price-free-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 7px 20px;
+      border-radius: 100px;
+      margin-bottom: 24px;
+      animation: badgeBounce 2s ease-in-out infinite;
+    }
+    @keyframes badgeBounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-3px); }
+    }
+    .price-note {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+    .btn-price {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      padding: 18px 40px;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 8px 30px rgba(160,120,64,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-price::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 3s ease infinite;
+    }
+    .btn-price:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(160,120,64,0.55); }
+
+    /* ─── CTA ─── */
+    .cta {
+      background: #0c1628;
+      padding: 130px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-rings {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .cta-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(201,169,110,0.08);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      animation: ringExpand 6s ease-in-out infinite;
+    }
+    .cta-ring:nth-child(1) { width: 400px; height: 400px; animation-delay: 0s; }
+    .cta-ring:nth-child(2) { width: 600px; height: 600px; animation-delay: 1.5s; }
+    .cta-ring:nth-child(3) { width: 800px; height: 800px; animation-delay: 3s; }
+    @keyframes ringExpand {
+      0%   { opacity: 0; transform: translate(-50%,-50%) scale(0.8); }
+      50%  { opacity: 1; }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(1.1); }
+    }
+
+    .cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .cta-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      color: #fff;
+      font-weight: 700;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .cta-title .accent { color: var(--gold); }
+    .cta-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 52px;
+      line-height: 1.9;
+    }
+    .cta-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    .btn-cta-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 22px 60px;
+      border-radius: 100px;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      animation: ctaPulse 2.5s ease-in-out infinite;
+    }
+    @keyframes ctaPulse {
+      0%, 100% { box-shadow: 0 10px 40px rgba(160,120,64,0.45); }
+      50%       { box-shadow: 0 10px 70px rgba(160,120,64,0.75); }
+    }
+    .btn-cta-main::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+      animation: shimmer 2.5s ease infinite;
+    }
+    .btn-cta-main:hover { transform: translateY(-4px); }
+    .cta-free-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,169,110,0.1);
+      border: 1px solid rgba(201,169,110,0.25);
+      border-radius: 100px;
+      padding: 10px 24px;
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── STICKY ─── */
+    .sticky-cta {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(12,22,40,0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(201,169,110,0.2);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 200;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(.22,1,.36,1);
+    }
+    .sticky-cta.visible { transform: translateY(0); }
+    .sticky-text .label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; }
+    .sticky-text .value { font-family: 'Noto Serif JP', serif; font-size: 1rem; color: var(--gold); font-weight: 600; }
+    .btn-sticky {
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 12px 30px;
+      border-radius: 100px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 4px 20px rgba(160,120,64,0.4);
+      transition: transform 0.3s;
+    }
+    .btn-sticky:hover { transform: translateY(-2px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #070f1e;
+      padding: 40px;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.2em;
+      margin-bottom: 10px;
+    }
+    footer p { font-size: 0.78rem; color: rgba(255,255,255,0.25); }
+
+    /* ─── RESPONSIVE ─── */
+    /* ═══ TABLET (〜960px) ═══ */
+    @media (max-width: 960px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 110px 24px 80px;
+      }
+      .hero-goal-banner { margin: 0 auto 28px; }
+      .hero-info-box { text-align: left; }
+      .btn-primary { width: 100%; }
+      .btn-note { text-align: center; }
+      .hero-speaker-card { max-width: 400px; margin: 0 auto; }
+      .speaker-inner-grid { grid-template-columns: 1fr; }
+      .speaker-photo-wrap { max-width: 320px; margin: 0 auto 40px; }
+      .number-divider { display: none; }
+      /* 相互浮上ブロック */
+      .uword-concept { flex-direction: column; }
+      .concept-arrow-wrap {
+        flex-direction: row;
+        padding: 16px 24px;
+        justify-content: center;
+        min-width: unset;
+      }
+      .concept-arrow { font-size: 1.2rem; }
+      /* 著書グリッド */
+      .books-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+
+    /* ═══ MOBILE (〜640px) ═══ */
+    @media (max-width: 640px) {
+      .empathy, .speaker, .details, .schedule, .price, .cta {
+        padding: 72px 20px;
+      }
+      .hero-inner { padding: 88px 20px 64px; }
+      .numbers-band { padding: 36px 20px; }
+      .numbers-inner {
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .number-item { width: 100%; }
+      .number-value { font-size: 2.4rem; }
+
+      /* 相互浮上ブロック */
+      .concept-body { padding: 20px 20px 24px; }
+      .concept-title { font-size: 1.4rem; }
+      .empathy-close { padding: 28px 24px; }
+
+      /* 著書：1列に */
+      .books-grid { grid-template-columns: 1fr; gap: 14px; }
+      .book-cover-wrap { aspect-ratio: unset; height: 220px; }
+      .book-cover { object-fit: contain; padding: 10px; background: #fff; }
+
+      /* スピーカー */
+      .speaker-photo-wrap { max-width: 280px; }
+      .hero-speaker-img { height: 260px; }
+      .books-section { margin: 24px 0 20px; }
+
+      /* タイムライン */
+      .timeline-track { left: 60px; }
+      .tl-item { gap: 16px; }
+      .tl-time { min-width: 52px; font-size: 0.88rem; }
+      .tl-card { padding: 14px 16px; }
+      .tl-card h4 { font-size: 0.92rem; }
+
+      /* CTAボタン */
+      .btn-cta-main {
+        padding: 18px 28px;
+        font-size: 1rem;
+        width: 100%;
+      }
+      .cta-free-note { font-size: 0.78rem; text-align: center; }
+
+      /* Price */
+      .price-body { padding: 28px 24px; }
+      .price-tag { font-size: 2.4rem; }
+
+      /* Sticky */
+      .sticky-text { display: none; }
+      .sticky-cta { justify-content: center; }
+      .btn-sticky { width: 100%; max-width: 320px; text-align: center; }
+
+      /* 詳細グリッド：2→1列 */
+      .details-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ═══ SMALL PHONE (〜400px) ═══ */
+    @media (max-width: 400px) {
+      .hero-title { font-size: 1.7rem; }
+      .hero-subtitle { font-size: 1rem; }
+      .hero-speaker-name { font-size: 1.5rem; }
+      .section-title { font-size: 1.4rem; }
+      .speaker-section-title { font-size: 1.35rem; }
+      .price-tag { font-size: 2rem; }
+      .hero-info-box { padding: 18px 16px; }
+      .info-value { font-size: 0.9rem; }
+      .cta-title { font-size: 1.4rem; }
+      .empathy-close p { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-gradient"></div>
+
+  <!-- パーティクル -->
+  <div class="particles" id="particles"></div>
+  <div class="hero-rays"></div>
+
+  <div class="hero-inner">
+
+    <!-- 左：テキスト -->
+    <div class="hero-left">
+      <div class="hero-goal-banner reveal">
+        <span class="icon">🎯</span>
+        <span class="text">目指せ10万人 ‼</span>
+      </div>
+
+      <p class="hero-tag reveal delay-1">+WORD 新規セミナー in 名古屋</p>
+
+      <h1 class="hero-title reveal delay-2">
+        <span class="accent">分かち合い、支え合い</span>
+        <span class="line2">繋がりあえる感動が、ここにある</span>
+      </h1>
+
+      <p class="hero-subtitle reveal delay-3">
+        ユーワード<span style="color:var(--gold);">最速</span>でプラチナタイトルを達成した<br>
+        畑中映理子PSAが名古屋で登壇します
+      </p>
+
+      <div class="hero-info-box reveal delay-4">
+        <div class="info-row">
+          <span class="info-icon">📅</span>
+          <div>
+            <span class="info-label">DATE</span>
+            <span class="info-value">6月8日（月）13:30 〜 16:30</span>
+            <span class="info-sub">13:15 開場</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">📍</span>
+          <div>
+            <span class="info-label">VENUE</span>
+            <span class="info-value">東別院会館</span>
+            <span class="info-sub">名古屋市中区橘2丁目 8-45</span>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon">💴</span>
+          <div>
+            <span class="info-label">FEE</span>
+            <span class="info-value">500pt + 500円
+              <span class="free-badge">未会員は無料</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal delay-5">
+        <a href="https://form.os7.biz/f/db9c7093/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          ✨ 今すぐ申し込む（未会員は無料）
+        </a>
+        <span class="btn-note">定員に達し次第、受付を終了いたします</span>
+      </div>
+    </div>
+
+    <!-- 右：講師カード -->
+    <div class="hero-speaker-card reveal from-right delay-2">
+      <div class="hero-speaker-inner">
+        <img class="hero-speaker-img"
+             src="img/hatanaka.jpg"
+             alt="畑中映理子 PSA">
+        <div class="hero-speaker-info">
+          <div class="speaker-badges">
+            <span class="badge badge-gold">SPEAKER</span>
+            <span class="badge badge-outline">プラチナタイトル</span>
+            <span class="badge badge-outline">PSA</span>
+          </div>
+          <div class="hero-speaker-name">畑中 映理子</div>
+          <div class="hero-speaker-title">親のトラウマ改善カウンセラー</div>
+          <div class="hero-achievement">
+            <div class="achievement-item"><span class="dot"></span>ユーワード最速・プラチナ達成</div>
+            <div class="achievement-item"><span class="dot"></span>1,000人超グループを主宰</div>
+            <div class="achievement-item"><span class="dot"></span>著書2冊出版</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     NUMBERS BAND
+══════════════════════════════════ -->
+<div class="numbers-band">
+  <div class="numbers-inner">
+    <div class="number-item reveal scale-in">
+      <div class="number-value"><span class="count" data-target="100000">0</span><span class="number-unit">人</span></div>
+      <div class="number-label">目標メンバー数</div>
+    </div>
+    <div class="number-divider"></div>
+    <div class="number-item reveal scale-in delay-2">
+      <div class="number-value"><span class="count" data-target="1000">0</span><span class="number-unit">人超</span></div>
+      <div class="number-label">畑中先生のグループ規模</div>
+    </div>
+    <div class="number-divider"></div>
+    <div class="number-item reveal scale-in delay-4">
+      <div class="number-value"><span class="count" data-target="2">0</span><span class="number-unit">冊</span></div>
+      <div class="number-label">出版著書</div>
+    </div>
+    <div class="number-divider"></div>
+    <div class="number-item reveal scale-in delay-6">
+      <div class="number-value">最速</div>
+      <div class="number-label">プラチナタイトル達成</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════
+     EMPATHY
+══════════════════════════════════ -->
+<section class="empathy">
+  <div class="empathy-deco"></div>
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="line"></div>
+      <span>RESONATING WITH YOU</span>
+      <div class="line rev"></div>
+    </div>
+    <h2 class="section-title reveal delay-1">
+      こんな気持ち、<br>
+      <span class="accent">ひとりで抱えていませんか？</span>
+    </h2>
+
+    <ul class="check-list">
+      <li class="reveal delay-1"><span class="check-icon">✓</span>頑張っているのに、なかなか前に進めている気がしない</li>
+      <li class="reveal delay-2"><span class="check-icon">✓</span>夢や目標はあるのに、周りに応援してくれる人がいない</li>
+      <li class="reveal delay-3"><span class="check-icon">✓</span>「また明日からにしよう」と、ひとりだとどうしても後回しにしてしまう</li>
+      <li class="reveal delay-4"><span class="check-icon">✓</span>本音で話せる仲間に出会えず、なんとなく孤独を感じている</li>
+      <li class="reveal delay-5"><span class="check-icon">✓</span>誰かを応援することで、自分自身も元気になれる場所を探している</li>
+    </ul>
+
+    <!-- 相互浮上ブロック -->
+    <div class="uword-concept reveal delay-2">
+      <div class="concept-arrow-wrap">
+        <div class="concept-arrow">↑</div>
+        <div class="concept-arrow delay-a">↑</div>
+        <div class="concept-arrow delay-b">↑</div>
+      </div>
+      <div class="concept-body">
+        <div class="concept-label">ユーワードのキーワード</div>
+        <div class="concept-title">「相互浮上」</div>
+        <p class="concept-desc">
+          ひとりでは届かない高さも、<strong>みんなで押し上げ合えば必ず届く。</strong><br>
+          ユーワードは「応援し合うことで、全員が上に浮かび上がる」という考えを大切にしているコミュニティです。<br>
+          あなたが誰かを応援した分だけ、あなたも応援される。そんな循環が、ここにあります。
+        </p>
+      </div>
+    </div>
+
+    <div class="empathy-close reveal">
+      <p>
+        このセミナーはその「相互浮上」を<span class="em">体感する最初の一歩。</span><br>
+        繋がりが、あなたの人生を動かし始めます。
+      </p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     SPEAKER
+══════════════════════════════════ -->
+<section class="speaker">
+  <img class="speaker-bg-img"
+       src="img/speaker_bg.jpg"
+       alt="">
+  <div class="speaker-overlay"></div>
+
+  <div class="speaker-inner-grid">
+
+    <div class="speaker-photo-wrap reveal from-left">
+      <div class="speaker-photo-ring"></div>
+      <img class="speaker-photo"
+           src="img/hatanaka.jpg"
+           alt="畑中映理子 PSA">
+      <div class="speaker-name-plate">
+        <div class="speaker-role-text">親のトラウマ改善カウンセラー・PSA</div>
+        <div class="speaker-full-name">畑中 映理子</div>
+      </div>
+    </div>
+
+    <div class="reveal delay-2">
+      <div class="speaker-eyebrow">
+        <div class="line"></div>
+        <span>SPEAKER PROFILE</span>
+      </div>
+      <h2 class="speaker-section-title">
+        ユーワード<span class="accent">最速</span>で<br>
+        プラチナタイトル達成した<br>
+        その力の源とは
+      </h2>
+
+      <p class="speaker-story">
+        親子問題のトラウマケア専門家として活動する畑中映理子PSA。<br>
+        2人の子どもの出産後、鬱を経験。毎日がしんどく、先が見えない日々が続きました。<br><br>
+        そこから這い上がるために出会ったのが、心理学でした。様々な学びを重ねることで少しずつ自分を取り戻し、気づけば人生がV字回復を遂げていました。<br><br>
+        今は1,000人を超えるグループを主宰し、同じような悩みに苦しんでいる方々のサポートを続けています。
+      </p>
+
+      <div class="books-section reveal delay-3">
+        <div class="books-label">著書</div>
+        <div class="books-grid">
+
+          <a class="book-card"
+             href="https://www.amazon.co.jp/dp/4907461054"
+             target="_blank" rel="noopener noreferrer">
+            <div class="book-cover-wrap">
+              <img class="book-cover"
+                   src="img/book1.jpg"
+                   alt="最高のあなたが輝くセルフコーチング 違いを生みだす33のメソッド">
+              <div class="book-cover-shine"></div>
+              <div class="book-amazon-badge">Amazon</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title-text">最高のあなたが輝くセルフコーチング<br>違いを生みだす33のメソッド</div>
+              <div class="book-buy-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                Amazonで購入する
+              </div>
+            </div>
+          </a>
+
+          <a class="book-card"
+             href="https://www.amazon.co.jp/dp/491051208X"
+             target="_blank" rel="noopener noreferrer">
+            <div class="book-cover-wrap">
+              <img class="book-cover"
+                   src="img/book2.jpg"
+                   alt="親子の意味 親の呪縛から自由になる方法">
+              <div class="book-cover-shine"></div>
+              <div class="book-amazon-badge">Amazon</div>
+            </div>
+            <div class="book-info">
+              <div class="book-title-text">親子の意味<br>「親の呪縛」から自由になる方法</div>
+              <div class="book-buy-btn">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/>
+                  <line x1="3" y1="6" x2="21" y2="6"/>
+                  <path d="M16 10a4 4 0 01-8 0"/>
+                </svg>
+                Amazonで購入する
+              </div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+
+      <div class="speaker-quote reveal delay-5">
+        "苦しかった経験があるからこそ、本当の意味で寄り添える。<br>
+        あなたの話を、ちゃんと聴かせてください。"
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     DETAILS
+══════════════════════════════════ -->
+<section class="details">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="line"></div>
+      <span>EVENT DETAILS</span>
+      <div class="line rev"></div>
+    </div>
+    <h2 class="section-title reveal delay-1" style="text-align:center;">
+      開催<span class="accent">概要</span>
+    </h2>
+
+    <div class="details-grid">
+      <div class="detail-card reveal delay-1">
+        <span class="detail-icon">📅</span>
+        <div class="detail-card-label">DATE</div>
+        <div class="detail-card-value">6月8日（月）</div>
+        <div class="detail-card-sub">13:30 〜 16:30（13:15 開場）</div>
+      </div>
+      <div class="detail-card reveal delay-2">
+        <span class="detail-icon">📍</span>
+        <div class="detail-card-label">VENUE</div>
+        <div class="detail-card-value">東別院会館</div>
+        <div class="detail-card-sub">名古屋市中区橘2丁目 8-45</div>
+      </div>
+      <div class="detail-card reveal delay-3">
+        <span class="detail-icon">💴</span>
+        <div class="detail-card-label">FEE</div>
+        <div class="detail-card-value">500pt + 500円</div>
+        <div class="detail-card-sub"><span class="highlight-text">未会員の方は完全無料！</span></div>
+      </div>
+      <div class="detail-card reveal delay-4">
+        <span class="detail-icon">🤝</span>
+        <div class="detail-card-label">ORGANIZER</div>
+        <div class="detail-card-value">U+WORD</div>
+        <div class="detail-card-sub">目指せ10万人コミュニティ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     SCHEDULE
+══════════════════════════════════ -->
+<section class="schedule">
+  <div class="schedule-deco"></div>
+  <div class="section-inner">
+    <div class="schedule-eyebrow reveal">
+      <div class="line"></div>
+      <span>TIME TABLE</span>
+    </div>
+    <h2 class="section-title white reveal delay-1">
+      当日の<span class="accent">タイムスケジュール</span>
+    </h2>
+
+    <div class="timeline">
+      <div class="timeline-track"></div>
+
+      <div class="tl-item reveal delay-1">
+        <div class="tl-time">13:15</div>
+        <div class="tl-node"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <h4>開場・受付</h4>
+          <p>会場にお集まりください。スタッフがご案内します。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-2">
+        <div class="tl-time">13:30</div>
+        <div class="tl-node"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <h4>新規セミナー スタート</h4>
+          <p>畑中映理子PSAによる、心に届くセミナーが始まります。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-3">
+        <div class="tl-time">16:00〜</div>
+        <div class="tl-node"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <h4>名刺交換会</h4>
+          <p>参加者同士で繋がれる大切な時間。お気軽にどうぞ。</p>
+        </div>
+      </div>
+
+      <div class="tl-item reveal delay-4">
+        <div class="tl-time">16:30</div>
+        <div class="tl-node"><div class="tl-dot"></div></div>
+        <div class="tl-card">
+          <h4>完全撤収</h4>
+          <p>お時間までゆっくりお過ごしください。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     PRICE
+══════════════════════════════════ -->
+<section class="price">
+  <div class="section-inner">
+    <div class="section-eyebrow reveal">
+      <div class="line"></div>
+      <span>PARTICIPATION FEE</span>
+      <div class="line rev"></div>
+    </div>
+    <h2 class="section-title reveal delay-1" style="text-align:center;">
+      <span class="accent">参加費</span>について
+    </h2>
+
+    <div class="price-card reveal delay-2 scale-in">
+      <div class="price-header">
+        <h3>U+WORD 新規セミナー 参加費</h3>
+      </div>
+      <div class="price-body">
+        <div class="price-tag">
+          <span class="yen">¥</span>500
+          <span class="pt">+ 500pt</span>
+        </div>
+        <div class="price-free-badge">🎉 未会員の方は完全無料！</div>
+        <p class="price-note">
+          はじめてご参加の方（未会員）は参加費が<strong>無料</strong>です。<br>
+          500ptは次回以降のセミナーでご利用いただけます。<br>
+          ぜひ、気軽な気持ちで足を運んでみてください。
+        </p>
+        <a href="https://form.os7.biz/f/db9c7093/" target="_blank" rel="noopener noreferrer" class="btn-price">
+          今すぐ無料で申し込む →
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     CTA
+══════════════════════════════════ -->
+<section class="cta">
+  <div class="cta-rings">
+    <div class="cta-ring"></div>
+    <div class="cta-ring"></div>
+    <div class="cta-ring"></div>
+  </div>
+
+  <div class="cta-inner">
+    <h2 class="cta-title reveal">
+      あなたの「一歩」を、<br>
+      <span class="accent">みんなで応援します。</span>
+    </h2>
+    <p class="cta-sub reveal delay-2">
+      6月8日（月）名古屋・東別院会館にて。<br>
+      分かち合い、支え合い、繋がりあえる感動があなたを待っています。<br>
+      未会員の方は、参加費完全無料です。
+    </p>
+
+    <div class="cta-btn-wrap reveal delay-3">
+      <a href="https://form.os7.biz/f/db9c7093/" target="_blank" rel="noopener noreferrer" class="btn-cta-main">
+        ✨ 無料で参加申し込みをする
+      </a>
+      <div class="cta-free-note">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <circle cx="7" cy="7" r="6" stroke="rgba(201,169,110,0.8)" stroke-width="1.5"/>
+          <path d="M4 7L6 9L10 5" stroke="rgba(201,169,110,0.9)" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        未会員限定・完全無料　|　定員に達し次第受付終了
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ══════════════════════════════════
+     FOOTER
+══════════════════════════════════ -->
+<footer>
+  <div class="footer-logo">+WORD</div>
+  <p>© 2025 U+WORD. All rights reserved.</p>
+</footer>
+
+
+<!-- ══════════════════════════════════
+     STICKY CTA
+══════════════════════════════════ -->
+<div class="sticky-cta" id="stickyCta">
+  <div class="sticky-text">
+    <div class="label">6月8日（月）開催</div>
+    <div class="value">未会員は参加費無料！</div>
+  </div>
+  <a href="https://form.os7.biz/f/db9c7093/" target="_blank" rel="noopener noreferrer" class="btn-sticky">
+    今すぐ申し込む →
+  </a>
+</div>
+
+
+<!-- ══════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════ -->
+<script>
+/* ── パーティクル生成 ── */
+(function() {
+  const container = document.getElementById('particles');
+  const colors = ['rgba(201,169,110,0.7)', 'rgba(232,213,163,0.5)', 'rgba(255,255,255,0.3)'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 5 + 2;
+    p.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      animation-duration: ${Math.random() * 12 + 8}s;
+      animation-delay: ${Math.random() * 8}s;
+    `;
+    container.appendChild(p);
+  }
+})();
+
+/* ── スクロールリビール ── */
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+/* ── カウントアップ ── */
+function animateCount(el) {
+  const target = parseInt(el.getAttribute('data-target'));
+  const duration = 1800;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.floor(eased * target);
+
+    if (target >= 10000) {
+      el.textContent = (current / 10000).toFixed(1) + '万';
+    } else {
+      el.textContent = current.toLocaleString();
+    }
+
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+const countObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      animateCount(entry.target);
+      countObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.count').forEach(el => countObserver.observe(el));
+
+/* ── スティッキーCTA ── */
+const stickyCta = document.getElementById('stickyCta');
+window.addEventListener('scroll', () => {
+  stickyCta.classList.toggle('visible', window.scrollY > 500);
+}, { passive: true });
+</script>
+
+</body>
+</html>
